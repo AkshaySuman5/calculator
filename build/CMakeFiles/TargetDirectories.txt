@@ -1,0 +1,3 @@
+/home/akshay_suman/projects/calculator/build/CMakeFiles/calculator.dir
+/home/akshay_suman/projects/calculator/build/CMakeFiles/edit_cache.dir
+/home/akshay_suman/projects/calculator/build/CMakeFiles/rebuild_cache.dir

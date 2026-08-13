@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/akshay_suman/projects/calculator/build",
+  "command": "/usr/bin/g++ -I/home/akshay_suman/projects/calculator/include -g -std=gnu++17 -o CMakeFiles/calculator.dir/src/main.cpp.o -c /home/akshay_suman/projects/calculator/src/main.cpp",
+  "file": "/home/akshay_suman/projects/calculator/src/main.cpp",
+  "output": "CMakeFiles/calculator.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/akshay_suman/projects/calculator/build",
+  "command": "/usr/bin/g++ -I/home/akshay_suman/projects/calculator/include -g -std=gnu++17 -o CMakeFiles/calculator.dir/src/calculator.cpp.o -c /home/akshay_suman/projects/calculator/src/calculator.cpp",
+  "file": "/home/akshay_suman/projects/calculator/src/calculator.cpp",
+  "output": "CMakeFiles/calculator.dir/src/calculator.cpp.o"
+}
+]

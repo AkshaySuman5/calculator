@@ -1,0 +1,408 @@
+Yes — **you've got the overall workflow right.** There are just a few corrections I'd make so you don't memorize something slightly wrong.
+
+## Your workflow, cleaned up
+
+### 1. Create the project
+
+bash
+mkdir calculator
+cd calculator
+
+
+Create your structure:
+
+
+calculator/
+├── CMakeLists.txt
+├── .gitignore
+├── include/
+│   └── calculator.h
+└── src/
+    ├── calculator.cpp
+    └── main.cpp
+
+
+You **don't need to create `build/` yourself**. CMake will create it.
+
+---
+
+### 2. Initialize Git
+
+bash
+git init
+
+
+Create `.gitignore`:
+
+bash
+touch .gitignore
+
+
+Put this inside:
+
+text
+build/
+
+
+Correct — this means your generated CMake build files/executable won't be committed to Git.
+
+---
+
+### 3. Create your first Git commit
+
+You said:
+
+> git add . adds to staging area
+
+Correct.
+
+bash
+git add .
+
+
+Then:
+
+bash
+git commit -m "Initial calculator project"
+
+
+This creates a **local Git snapshot** of your project.
+
+---
+
+### 4. Rename your branch
+
+You wrote:
+
+> `git -M main`
+
+Small correction. The command is:
+
+bash
+git branch -M main
+
+
+This renames your current branch to `main`.
+
+---
+
+### 5. Connect to GitHub
+
+You've already created an empty GitHub repository, so:
+
+bash
+git remote add origin git@github.com:AkshaySuman5/calculator.git
+
+
+Now:
+
+text
+local calculator repository
+          │
+          │ origin
+          ▼
+GitHub calculator repository
+
+
+---
+
+### 6. Push
+
+bash
+git push -u origin main
+
+
+The `-u` tells Git:
+
+> Remember that my local `main` branch tracks `origin/main`.
+
+So in the future you can simply do:
+
+bash
+git push
+
+
+---
+
+# Now the C++ part
+
+Your understanding here is also correct.
+
+### 7. `calculator.h`
+
+You declare the interface:
+
+cpp
+#pragma once
+
+int add(int a, int b);
+int subtract(int a, int b);
+
+
+Think:
+
+> "These functions exist."
+
+You're **declaring** them, not implementing them.
+
+---
+
+### 8. `calculator.cpp`
+
+You implement them:
+
+cpp
+#include "calculator.h"
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+
+Think:
+
+> "This is how those functions actually work."
+
+---
+
+### 9. `main.cpp`
+
+You use them:
+
+cpp
+#include <iostream>
+#include "calculator.h"
+
+int main() {
+    std::cout << add(10, 5) << '\n';
+    std::cout << subtract(10, 5) << '\n';
+
+    return 0;
+}
+
+
+Think:
+
+> "I want to use these functions in my program."
+
+---
+
+# 10. `CMakeLists.txt`
+
+You tell CMake how to build the project:
+
+cmake
+cmake_minimum_required(VERSION 3.10)
+
+project(Calculator LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(calculator
+    src/main.cpp
+    src/calculator.cpp
+)
+
+target_include_directories(calculator
+    PRIVATE
+        include
+)
+
+
+Your understanding of this is basically right.
+
+This:
+
+cmake
+add_executable(calculator
+    src/main.cpp
+    src/calculator.cpp
+)
+
+
+means:
+
+> Create an executable named `calculator` using these source files.
+
+And:
+
+cmake
+target_include_directories(calculator
+    PRIVATE
+        include
+)
+
+
+means:
+
+> When building this target, make the `include/` directory available for header-file lookup.
+
+### One small clarification
+
+Don't think of `PRIVATE` as meaning **"private folder."**
+
+`include` is the folder.
+
+`PRIVATE` describes the **visibility of that include directory with respect to CMake targets**. It's a CMake concept that becomes more important when you have multiple libraries/targets.
+
+---
+
+# 11. CMake Build
+
+Then you tell CMake to build.
+
+VS Code/CMake Tools handles the commands for you when you click **CMake: Build**.
+
+Conceptually:
+
+text
+             CMakeLists.txt
+                    │
+                    ▼
+                  CMake
+                    │
+                    ▼
+             build configuration
+                    │
+                    ▼
+                  g++
+              /             \
+             /               \
+        main.cpp        calculator.cpp
+            │                  │
+            ▼                  ▼
+         main.o           calculator.o
+             \                /
+              \              /
+               ▼            ▼
+                   linker
+                     │
+                     ▼
+              build/calculator
+
+
+And yes:
+
+**GCC/G++ is the compiler.**
+
+CMake is **not** the compiler.
+
+CMake tells the compiler/build system what needs to happen.
+
+---
+
+# 12. Run the executable
+
+Because you're using Linux/WSL, your executable doesn't need `.exe`.
+
+You get:
+
+text
+build/calculator
+
+
+Then:
+
+bash
+./build/calculator
+
+
+And your program runs.
+
+---
+
+# One correction to your overall order
+
+There's **nothing wrong with committing before writing the C++ code**, but I'd personally do this:
+
+text
+Create project
+      ↓
+git init
+      ↓
+.gitignore
+      ↓
+Create CMake/C++ files
+      ↓
+Build & test locally
+      ↓
+git add .
+      ↓
+git commit
+      ↓
+connect remote
+      ↓
+push
+
+
+That way your first commit represents a **working project**, rather than an empty skeleton.
+
+But the Git commands themselves don't have to happen in exactly that order.
+
+---
+
+## The mental model I'd like you to keep
+
+You can reduce everything you've learned to this:
+
+text
+                YOUR PROJECT
+                     │
+       ┌─────────────┼─────────────┐
+       │             │             │
+   calculator.h  calculator.cpp  main.cpp
+       │             │             │
+       │         implementation    │
+       │                           │
+       └─────────── CMake ─────────┘
+                       │
+                       ▼
+                 CMakeLists.txt
+                       │
+                       ▼
+                    CMake
+                       │
+                       ▼
+                    g++/GCC
+                       │
+              ┌────────┴────────┐
+              ▼                 ▼
+           main.o          calculator.o
+              \                 /
+               \               /
+                ─── linker ───
+                       │
+                       ▼
+               build/calculator
+                       │
+                       ▼
+                ./build/calculator
+                       │
+                       ▼
+                    PROGRAM
+
+
+And separately:
+
+
+Your project
+     │
+     ▼
+    Git
+     │
+     ├── git add
+     ├── git commit
+     │
+     ▼
+   GitHub
+     ▲
+     │
+ git push
+
+
+**CMake/building and Git/version control are two separate systems.** CMake turns your source code into a program; Git records the history of your source code and pushes it to GitHub. That's the big picture you've got right now.
